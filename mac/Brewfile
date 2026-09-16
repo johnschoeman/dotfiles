@@ -4,6 +4,7 @@
 brew "atuin"
 brew "bat"
 brew "btop"
+brew "circleci"
 brew "direnv"
 brew "dua-cli"
 brew "dust"

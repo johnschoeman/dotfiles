@@ -25,6 +25,15 @@ export HOMEBREW_CASK_OPTS="--appdir=$HOME/Applications"
 brew bundle --file="$DOTFILES/mac/Brewfile"
 echo
 
+# 2b. Install codegraph if missing
+if ! command -v codegraph &>/dev/null; then
+  echo "Installing codegraph..."
+  curl -fsSL https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | sh
+else
+  echo "codegraph already installed."
+fi
+echo
+
 # 3. Create symlinks
 echo "Creating symlinks..."
 
