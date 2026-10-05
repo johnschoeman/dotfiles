@@ -25,6 +25,7 @@ brew "xh"
 brew "zellij"
 brew "zoxide"
 cask "timer"
+# herdr: not in Homebrew; installed via curl in setup_mac.sh
 
 # Dev tools
 brew "mise"

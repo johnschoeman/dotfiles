@@ -63,33 +63,13 @@ gitmessage             # Commit message template
 
 ## Git Workflow
 
-User manages all commits. You remind and suggest, never commit.
+Commit only when the user prompts (e.g. `/commit`). Never commit unprompted.
 
-**After significant work:**
-1. Run `/session-update` to capture session context
-2. Run `git status` to see what's actually uncommitted
-3. Write commit message to `commit-msg.txt`
-4. Remind: "You may want to commit these changes"
-
-**Commit message format:**
-```
-Concise summary (one line)
-
-Why:
-
-[Brief motivation - what problem this solves]
-
-This commit:
-
-- [Bullet points of actual changes]
-- [Only include uncommitted changes, not already-committed work]
-```
+Always use the `/commit` skill to create a commit.
 
 **Never:** Run git commands that modify history.
 
 ## Conventions
-
-**Commit messages:** Short imperative style (e.g., "Add soft wrap to helix config")
 
 **Theme:** Catppuccin Frappe across Waybar, Hyprlock, Zellij
 

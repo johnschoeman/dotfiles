@@ -8,7 +8,7 @@
 
 ## Workflow & Safety
 
-- **Never** auto-commit changes.
+- Commit only when explicitly prompted (e.g. `/commit`). **Never** commit unprompted.
 - Always run tests before announcing a task is complete.
 - When creating new files, ask before creating directories.
 

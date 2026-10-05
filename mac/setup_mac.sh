@@ -34,6 +34,15 @@ else
 fi
 echo
 
+# 2c. Install herdr if missing
+if ! command -v herdr &>/dev/null; then
+  echo "Installing herdr..."
+  curl -fsSL https://herdr.dev/install.sh | sh
+else
+  echo "herdr already installed."
+fi
+echo
+
 # 3. Create symlinks
 echo "Creating symlinks..."
 

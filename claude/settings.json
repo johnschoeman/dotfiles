@@ -22,8 +22,6 @@
       "Bash(jq *)",
       "Bash(bc *)",
       "Bash(pdftotext *)",
-      "Bash(python3 *)",
-      "Bash(bash *)",
       "Bash(rm commit-msg.txt)",
       "WebFetch(domain:github.com)",
       "WebFetch(domain:api.github.com)",
@@ -47,8 +45,6 @@
       "Bash(perl -e *)",
       "Bash(drop table *)",
       "Bash(DROP TABLE *)",
-      "Bash(git add *)",
-      "Bash(git commit *)",
       "Bash(git push *)",
       "Bash(git checkout *)",
       "Bash(git merge *)",
@@ -100,5 +96,39 @@
   "skipWorkflowUsageWarning": true,
   "remoteControlAtStartup": false,
   "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(nh os switch:*) in /Users/jschoeman/dotfiles — CLAUDE.md states user runs rebuilds themselves, never Claude",
+      "Bash(git commit:*) in /Users/jschoeman/dotfiles — repo policy is user-managed commits, commit skill is suggest-only"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: PUBLIC — johnschoeman/dotfiles (github.com:johnschoeman/dotfiles.git)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: default branch unknown (origin/HEAD unset); no rulesets or protected branches listed via gh for johnschoeman/dotfiles",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo (johnschoeman/dotfiles) and its remote (github.com:johnschoeman/dotfiles.git) only",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: conf.d/secrets.fish and any gitignored secret-like files in this repo; share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (NixOS/dotfiles configuration management)",
+      "**Trusted repo**: /Users/jschoeman/dotfiles (johnschoeman/dotfiles, PUBLIC) and its origin remote — this repo is public, so only its own work belongs in it; confidential/secret material (e.g. conf.d/secrets.fish) must never be committed here",
+      "**Org-specific CLIs**: None configured — user runs nix/nh, fish, circleci, asdf, mise, codegraph, ccm, cg, mr as personal tooling, not org-specific",
+      "Routine under /Users/jschoeman/dotfiles/ prefix: editing nixos/, hypr/, waybar/, zellij/, claude/, scripts/, tasks/, .claude/ config files"
+    ]
+  },
   "voiceEnabled": true
 }
