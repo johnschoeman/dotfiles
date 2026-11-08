@@ -77,7 +77,11 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "evolv-software@evolv-developer-ai-toolkit": true,
-    "evolv-sqa@evolv-developer-ai-toolkit": true
+    "evolv-sqa@evolv-developer-ai-toolkit": true,
+    "evolv-software@claudeai-evolv": true,
+    "evolv-ai-tools@claudeai-evolv": true,
+    "evolv-pm@claudeai-evolv": true,
+    "evolv-sdlc@claudeai-evolv": true
   },
   "extraKnownMarketplaces": {
     "evolv-developer-ai-toolkit": {
@@ -94,6 +98,7 @@
     "mode": "hold"
   },
   "skipWorkflowUsageWarning": true,
+  "theme": "dark",
   "remoteControlAtStartup": false,
   "skipAutoPermissionPrompt": true,
   "autoMode": {
