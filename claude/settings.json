@@ -81,13 +81,20 @@
     "evolv-software@claudeai-evolv": true,
     "evolv-ai-tools@claudeai-evolv": true,
     "evolv-pm@claudeai-evolv": true,
-    "evolv-sdlc@claudeai-evolv": true
+    "evolv-sdlc@claudeai-evolv": true,
+    "loom@loom": true
   },
   "extraKnownMarketplaces": {
     "evolv-developer-ai-toolkit": {
       "source": {
         "source": "git",
         "url": "git@bitbucket.org:evolvmosaiq/developer-ai-toolkit.git"
+      }
+    },
+    "loom": {
+      "source": {
+        "source": "github",
+        "repo": "ClickHouse/loom"
       }
     }
   },
