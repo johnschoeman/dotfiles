@@ -65,6 +65,7 @@ link "$DOTFILES/gitmessage"              "$HOME/.gitmessage"
 link "$DOTFILES/claude/settings.json"    "$HOME/.claude/settings.json"
 link "$DOTFILES/claude/skills"           "$HOME/.claude/skills"
 link "$DOTFILES/claude/CLAUDE.md"        "$HOME/.claude/CLAUDE.md"
+link "$(brew --prefix)/opt/docker-compose/bin/docker-compose" "$HOME/.docker/cli-plugins/docker-compose"
 echo
 
 # 4. Install Rust stable toolchain if not present
