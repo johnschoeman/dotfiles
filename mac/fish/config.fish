@@ -56,6 +56,8 @@ function g
     end
 end
 
+complete -c g -w git
+
 # pom
 #
 # No arguments: `timer 25m && bell`

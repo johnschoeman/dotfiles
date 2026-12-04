@@ -60,6 +60,8 @@
           end
       end
 
+      complete -c g -w git
+
       # jfrog-login
       #
       # Load JFrog npm auth token from 1Password.
