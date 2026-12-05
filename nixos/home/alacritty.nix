@@ -9,6 +9,9 @@
     settings = {
       general.import = [ "/home/john/.config/alacritty/current-theme.toml" ];
       window.opacity = 1.0;
+      keyboard.bindings = [
+        { key = "Return"; mods = "Shift"; chars = "\\u001B\\r"; }
+      ];
     };
   };
 

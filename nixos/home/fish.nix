@@ -28,6 +28,7 @@
       alias nupdated "stat -c '%y' ~/dotfiles/nixos/flake.lock"
       alias drun "rofi -show drun"
       alias neofetch "fastfetch"
+      alias open-deck "npx @marp-team/marp-cli --server ~/workspace/evolv-notes/_decks/ --preview"
 
       #### Helix
 

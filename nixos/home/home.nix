@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, herdr-pkg, ... }:
 {
   home.username = "john";
   home.homeDirectory = "/home/john";
@@ -19,6 +19,9 @@
       [ ! -e "$dotfiles/mako/config" ] && \
         cat "$dotfiles/mako/base.conf" "$dotfiles/mako/themes/$kebab.conf" > "$dotfiles/mako/config"
     '';
+
+  xdg.configFile."herdr/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink /home/john/dotfiles/herdr/config.toml;
 
   imports = [
     /home/john/dotfiles/nixos/home/alacritty.nix
@@ -65,6 +68,7 @@
     teams-for-linux    # Microsoft Teams
     google-chrome      # web browser
     claude-code
+    herdr-pkg          # terminal
     graphify           # Add queryable knowledge graph for a folder
     
 
@@ -108,6 +112,7 @@
     poppler-utils      # pdf reading
     pandoc             # doc reading
     jfrog-cli          # JFrog Artifactory CLI
+    circleci-cli       # CircleCI CLI
     entr               # file watcher
   ];
 }

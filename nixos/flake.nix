@@ -16,6 +16,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     claude-desktop.url = "github:k3d3/claude-desktop-linux-flake";
+    herdr.url = "github:herdrdev/herdr/v0.9.5";
   };
 
   outputs =
@@ -25,6 +26,7 @@
       home-manager,
       claude-code,
       claude-desktop,
+      herdr,
       ...
     }:
     {
@@ -41,6 +43,7 @@
             home-manager.extraSpecialArgs = {
               claude-code-pkg = claude-code.packages.x86_64-linux.claude-code;
               claude-desktop-pkg = claude-desktop.packages.x86_64-linux.claude-desktop-with-fhs;
+              herdr-pkg = herdr.packages.x86_64-linux.default;
             };
             home-manager.users.john = {
               imports = [
