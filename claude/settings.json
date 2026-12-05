@@ -67,6 +67,18 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "aws agent-toolkit update-skill --hook --agent claude-code --no-cli-auto-prompt || true",
+            "timeout": 60
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
@@ -82,7 +94,8 @@
     "evolv-ai-tools@claudeai-evolv": true,
     "evolv-pm@claudeai-evolv": true,
     "evolv-sdlc@claudeai-evolv": true,
-    "loom@loom": true
+    "loom@loom": true,
+    "evolv-devops@claudeai-evolv": true
   },
   "extraKnownMarketplaces": {
     "evolv-developer-ai-toolkit": {
