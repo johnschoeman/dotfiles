@@ -58,6 +58,23 @@ end
 
 complete -c g -w git
 
+# cdr
+#
+# `cd` to the nearest ancestor directory containing `.git`.
+
+function cdr
+    set dir $PWD
+    while test "$dir" != /
+        if test -e "$dir/.git"
+            builtin cd -- "$dir"
+            return
+        end
+        set dir (path dirname $dir)
+    end
+    echo "cdr: not inside a git repo" >&2
+    return 1
+end
+
 # y
 #
 # Launch yazi; `cd` to the last visited directory on exit.
