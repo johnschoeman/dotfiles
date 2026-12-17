@@ -1,4 +1,4 @@
-{ config, pkgs, herdr-pkg, ... }:
+{ config, pkgs, herdr-pkg, claude-code-pkg, ... }:
 {
   home.username = "john";
   home.homeDirectory = "/home/john";
@@ -67,7 +67,7 @@
     zoom-us            # video calls
     teams-for-linux    # Microsoft Teams
     google-chrome      # web browser
-    claude-code
+    claude-code-pkg    # Claude Code CLI
     herdr-pkg          # terminal
     graphify           # Add queryable knowledge graph for a folder
     

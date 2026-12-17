@@ -12,7 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     claude-code = {
-      url = "github:sadjow/claude-code-nix";
+      url = "github:sadjow/claude-code-nix/b89e273";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     claude-desktop.url = "github:k3d3/claude-desktop-linux-flake";
