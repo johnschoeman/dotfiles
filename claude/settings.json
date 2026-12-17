@@ -98,8 +98,6 @@
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "evolv-software@evolv-developer-ai-toolkit": true,
-    "evolv-sqa@evolv-developer-ai-toolkit": true,
     "evolv-software@claudeai-evolv": true,
     "evolv-ai-tools@claudeai-evolv": true,
     "evolv-pm@claudeai-evolv": true,
@@ -108,12 +106,6 @@
     "evolv-devops@claudeai-evolv": true
   },
   "extraKnownMarketplaces": {
-    "evolv-developer-ai-toolkit": {
-      "source": {
-        "source": "git",
-        "url": "git@bitbucket.org:evolvmosaiq/developer-ai-toolkit.git"
-      }
-    },
     "loom": {
       "source": {
         "source": "github",
