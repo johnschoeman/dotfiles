@@ -60,6 +60,7 @@
     # programs
     devenv             # dev environments
     marp-cli           # slide decks
+    gh                 # GitHub CLI
 
     # applications
     spotify            # music streaming
