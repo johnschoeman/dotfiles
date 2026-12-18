@@ -34,6 +34,7 @@
     /home/john/dotfiles/nixos/home/git.nix
     /home/john/dotfiles/nixos/home/helix.nix
     /home/john/dotfiles/nixos/home/hyprland.nix
+    /home/john/dotfiles/nixos/home/multica.nix
     /home/john/dotfiles/nixos/home/nh.nix
     /home/john/dotfiles/nixos/home/npm.nix
     /home/john/dotfiles/nixos/home/rofi.nix
