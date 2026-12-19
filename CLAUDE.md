@@ -42,9 +42,6 @@ scripts/               # Claude Code hooks & waybar integration
 ubuntu/                # Ubuntu setup scripts (still useful for new machines)
 mac/                   # macOS setup scripts (still useful for new machines)
 
-tasks/                 # Task tracking (numbered markdown files)
-├── _done/             # Completed tasks moved here
-
 gitconfig              # Git config (symlinked to ~/.gitconfig)
 gitmessage             # Commit message template
 ```
@@ -87,4 +84,18 @@ Always use the `/commit` skill to create a commit.
 
 **Modify shell aliases:** Edit `nixos/home/fish.nix`, then rebuild
 
-**Track work:** `tasks/` holds numbered markdown files for planned work. Move completed tasks to `tasks/_done/`.
+**Track work:** Multica project `dotfiles` (`multica issue ...`).
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in Multica, project `dotfiles`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-label vocabulary. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context. See `docs/agents/domain.md`.
