@@ -7,7 +7,7 @@
   # Docs: https://github.com/Alexays/Waybar
   programs.waybar = {
     enable = true;
-    style = builtins.readFile /home/john/dotfiles/waybar/style.css;
+    style = builtins.readFile ../../waybar/style.css;
     settings = [
       {
         layer = "top";

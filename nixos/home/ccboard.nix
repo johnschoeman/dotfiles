@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  ccboard = pkgs.callPackage /home/john/dotfiles/nixos/pkgs/ccboard.nix { };
+  ccboard = pkgs.callPackage ../pkgs/ccboard.nix { };
 in
 {
   home.packages = [

@@ -21,7 +21,7 @@
       #### NixOS
 
       alias ninfo "nh os info"
-      alias nrs "nh os switch /home/john/dotfiles/nixos -- --impure"
+      alias nrs "nh os switch /home/john/dotfiles/nixos"
       alias nclean "nh clean all --keep-since 14d"
       alias nhsearch "nh search"
       alias nupdate "nix flake update --flake ~/dotfiles/nixos"

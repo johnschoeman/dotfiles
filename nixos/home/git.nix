@@ -67,5 +67,5 @@
     };
   };
 
-  home.file.".gitmessage".source = /home/john/dotfiles/gitmessage;
+  home.file.".gitmessage".source = ../../gitmessage;
 }

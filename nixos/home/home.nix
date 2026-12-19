@@ -21,26 +21,26 @@
     '';
 
   xdg.configFile."herdr/config.toml".source =
-    config.lib.file.mkOutOfStoreSymlink /home/john/dotfiles/herdr/config.toml;
+    config.lib.file.mkOutOfStoreSymlink "/home/john/dotfiles/herdr/config.toml";
 
   imports = [
-    /home/john/dotfiles/nixos/home/alacritty.nix
-    /home/john/dotfiles/nixos/home/atuin.nix
-    /home/john/dotfiles/nixos/home/bash.nix
-    /home/john/dotfiles/nixos/home/battery-notify.nix
-    /home/john/dotfiles/nixos/home/ccboard.nix
-    /home/john/dotfiles/nixos/home/claude.nix
-    /home/john/dotfiles/nixos/home/fish.nix
-    /home/john/dotfiles/nixos/home/git.nix
-    /home/john/dotfiles/nixos/home/helix.nix
-    /home/john/dotfiles/nixos/home/hyprland.nix
-    /home/john/dotfiles/nixos/home/multica.nix
-    /home/john/dotfiles/nixos/home/nh.nix
-    /home/john/dotfiles/nixos/home/npm.nix
-    /home/john/dotfiles/nixos/home/rofi.nix
-    /home/john/dotfiles/nixos/home/waybar.nix
-    /home/john/dotfiles/nixos/home/yazi.nix
-    /home/john/dotfiles/nixos/home/zellij.nix
+    ./alacritty.nix
+    ./atuin.nix
+    ./bash.nix
+    ./battery-notify.nix
+    ./ccboard.nix
+    ./claude.nix
+    ./fish.nix
+    ./git.nix
+    ./helix.nix
+    ./hyprland.nix
+    ./multica.nix
+    ./nh.nix
+    ./npm.nix
+    ./rofi.nix
+    ./waybar.nix
+    ./yazi.nix
+    ./zellij.nix
   ];
 
   home.sessionVariables = {

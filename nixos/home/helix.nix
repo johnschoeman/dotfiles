@@ -10,7 +10,7 @@
   };
 
   xdg.configFile."helix/config.toml".source =
-    config.lib.file.mkOutOfStoreSymlink /home/john/dotfiles/helix/config.toml;
+    config.lib.file.mkOutOfStoreSymlink "/home/john/dotfiles/helix/config.toml";
   xdg.configFile."helix/languages.toml".source =
-    config.lib.file.mkOutOfStoreSymlink /home/john/dotfiles/helix/languages.toml;
+    config.lib.file.mkOutOfStoreSymlink "/home/john/dotfiles/helix/languages.toml";
 }

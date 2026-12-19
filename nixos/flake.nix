@@ -47,7 +47,7 @@
             };
             home-manager.users.john = {
               imports = [
-                /home/john/dotfiles/nixos/home/home.nix
+                ./home/home.nix
               ];
             };
           }

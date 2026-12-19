@@ -5,7 +5,7 @@
     shellAliases = {
       # NixOS
       ninfo = "nh os info";
-      nrs = "nh os switch /home/john/dotfiles/nixos -- --impure";
+      nrs = "nh os switch /home/john/dotfiles/nixos";
       nclean = "nh clean all --keep-since 14d";
 
       drun = "rofi -show drun";
