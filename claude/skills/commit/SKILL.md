@@ -64,4 +64,3 @@ This commit:
 - If a hook fails, fix the cause and create a new commit. Do not use `--no-verify`.
 - For trivial changes (typos, one-line fixes), a title-only message is fine.
 - Don't include file lists in commit messages unless they add clarity.
-<!-- catalog: commit v1 -->

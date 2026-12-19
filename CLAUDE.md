@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal dotfiles for NixOS (primary). `ubuntu/` and `mac/` directories contain setup scripts for those platforms — not legacy, still useful for future machine setups.
+Personal dotfiles for NixOS, Ubuntu, and macOS. All platforms should work equally well. NixOS is the declarative platform. `ubuntu/` and `mac/` hold bootstrap scripts for new machines. See `GLOSSARY.md` for terms.
 
 ## Quick Reference
 
@@ -24,7 +24,7 @@ nix flake update
 ## Repository Structure
 
 ```
-nixos/                  # NixOS configuration (primary)
+nixos/                  # NixOS configuration (declarative platform)
 ├── flake.nix          # Flake inputs & outputs
 ├── configuration.nix  # System-level config
 └── home/              # Home-manager modules per program
