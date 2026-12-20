@@ -115,5 +115,6 @@
     jfrog-cli          # JFrog Artifactory CLI
     circleci-cli       # CircleCI CLI
     entr               # file watcher
+    openspec           # spec-driven development CLI
   ];
 }

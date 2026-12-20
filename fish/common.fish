@@ -27,7 +27,6 @@ alias cd z
 alias find fd
 alias neofetch fastfetch
 alias open-deck "npx @marp-team/marp-cli --server ~/workspace/evolv-notes/_decks/ --preview"
-alias openspec "npx -y @fission-ai/openspec@latest"
 
 ## Functions
 
