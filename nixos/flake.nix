@@ -51,9 +51,10 @@
               ];
             };
           }
-          hyprland.nixosModules.default
           {
             programs.hyprland.enable = true;
+            programs.hyprland.package = hyprland.packages.x86_64-linux.hyprland;
+            programs.hyprland.portalPackage = hyprland.packages.x86_64-linux.xdg-desktop-portal-hyprland;
             programs.hyprland.withUWSM = true;
             programs.uwsm.enable = true;
           }

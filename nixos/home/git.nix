@@ -2,10 +2,10 @@
 {
   programs.git = {
     enable = true;
-    userName = "John Schoeman";
-    userEmail = "johnschoeman1617@gmail.com";
+    settings.user.name = "John Schoeman";
+    settings.user.email = "johnschoeman1617@gmail.com";
 
-    aliases = {
+    settings.alias = {
       a       = "add";
       aa      = "add --all";
       ap      = "add --patch";
@@ -53,7 +53,7 @@
       undo    = "co";
     };
 
-    extraConfig = {
+    settings = {
       push.default = "upstream";
       color.ui = "auto";
       core.autocrlf = "input";

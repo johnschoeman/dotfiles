@@ -28,7 +28,6 @@
     ./atuin.nix
     ./bash.nix
     ./battery-notify.nix
-    ./ccboard.nix
     ./claude.nix
     ./fish.nix
     ./git.nix

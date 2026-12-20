@@ -38,6 +38,8 @@
     config.lib.file.mkOutOfStoreSymlink "/home/john/dotfiles/hypr/hyprland.conf";
 
   wayland.windowManager.hyprland.systemd.enable = false;
+  # Keep hyprlang: hypr/hyprland.conf is hand-written (default changes to lua at stateVersion 26.05).
+  wayland.windowManager.hyprland.configType = "hyprlang";
 
   # programs.waybar.enable = true;
   # programs.nm-applet.enable = true;
