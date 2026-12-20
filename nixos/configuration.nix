@@ -126,9 +126,7 @@ in
     wget              # file downloader
     openssl           # crypto library
     pkg-config        # build config
-    libgit2           # git C library
     clang             # C compiler
-    libgccjit         # JIT compiler lib
     llvmPackages.bintools # LLVM linker
 
     # utilities

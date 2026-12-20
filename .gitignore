@@ -19,7 +19,7 @@ mako/config
 
 data/
 
-# Skills come from plugins and tools; none are tracked
-claude/skills/*
+# Skills synced by Claude tools are not tracked; global skills are
+claude/skills/synced/
 
 .trash
