@@ -45,10 +45,6 @@
       "Bash(perl -e *)",
       "Bash(drop table *)",
       "Bash(DROP TABLE *)",
-      "Bash(git push *)",
-      "Bash(git checkout *)",
-      "Bash(git merge *)",
-      "Bash(git rebase *)",
       "Bash(nh os switch *)"
     ],
     "defaultMode": "auto",
