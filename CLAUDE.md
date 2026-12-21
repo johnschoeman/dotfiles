@@ -64,7 +64,9 @@ Commit only when the user prompts (e.g. `/commit`). Never commit unprompted.
 
 Always use the `/commit` skill to create a commit.
 
-**Never:** Run git commands that modify history.
+Run `git push`, `checkout`, `merge` and `rebase` only when the user asks.
+
+**Never:** Amend, reset or force-push without an explicit request.
 
 ## Conventions
 
