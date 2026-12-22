@@ -47,7 +47,8 @@ After code changes, run: `[test]` then `[lint]`
 
 ## Git Workflow
 
-[Paste from REFERENCE.md verbatim]
+<!-- Only repo-specific rules: branching model, PR and merge style, ticket conventions. Delete this section if there are none. Global git defaults live in ~/.claude/CLAUDE.md. -->
+[Branching and PR rules]
 
 <!-- Start minimal, grow organically. Add rules only when Claude makes a specific mistake. -->
 <!-- Review quarterly — remove stale rules, offload detail to .claude/references/. -->

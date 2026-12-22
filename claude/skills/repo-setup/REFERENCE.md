@@ -84,7 +84,7 @@ Generate `CLAUDE.md` at the project root from the selected template. Standard se
 - **Where to Look**: routing table mapping task types to directories
 - **Common Tasks**: how to add a feature, endpoint or component, if the codebase has a repeatable pattern
 - **Gotchas**: non-obvious things that cause mistakes
-- **Git Workflow**: the default block in [Git Workflow](#git-workflow)
+- **Git Workflow**: only rules specific to this repo, per [Git Workflow](#git-workflow)
 
 Skip sections that are not meaningful for the repo. Skip a Behavioral Rule that `~/.claude/CLAUDE.md` already states.
 
@@ -92,17 +92,13 @@ Capture coding guidelines as directives in Conventions: "Always use X", "Never d
 
 ## Git Workflow
 
-Add this block to `CLAUDE.md` unless the repo has a different workflow:
+The global `~/.claude/CLAUDE.md` holds the git safety defaults. Do not repeat them. Add a Git Workflow section to the repo's `CLAUDE.md` only for rules that differ or add to them:
 
-````markdown
-## Git Workflow
+- Branching model, such as trunk-based or feature branches
+- PR and merge style
+- Ticket and commit conventions the repo requires
 
-Commit only when the user asks. Use the `/commit` skill.
-
-Run `git push`, `checkout`, `merge` and `rebase` only when the user asks.
-
-**Never:** Amend, reset or force-push without an explicit request.
-````
+Ask the user for these. Omit the section when there is nothing repo-specific. A repo rule that conflicts with a global default overrides it, so state it plainly.
 
 ## Standards
 
@@ -178,7 +174,7 @@ The `agent skills` row is `ok` when `docs/agents/issue-tracker.md` exists and `C
 | `! misconfigured` | `openspec/` present, the `openspec-propose` skill absent from `~/.claude/skills`, `~/.agents/skills`, `.claude/skills` and `.agents/skills`. Fix with the init command |
 | `– not applicable` | Spec Kit, Kiro or Task Master detected. Name the tool in the board detail |
 
-Init: run `command -v openspec`. When found, run `openspec init --tools claude --scope global` from the repo root and report the files created. When missing, print and continue:
+Init: run `command -v openspec`. After a successful init, add this line to the repo's `CLAUDE.md` unless it is already there: `Create and delete directories under `openspec/` without asking.` When found, run `openspec init --tools claude --scope global` from the repo root and report the files created. When missing, print and continue:
 
 ```
 openspec CLI not found. Install: npm install -g @fission-ai/openspec, then run: openspec init --tools claude --scope global

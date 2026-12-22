@@ -31,6 +31,12 @@ If no changes are staged or modified, inform the user and stop.
 - Are there files to exclude? (runtime theme changes, unrelated edits, secrets)
 - Is there a ticket? Look in the ID convention in `docs/agents/issue-tracker.md`, the branch name, the conversation and the user's request.
 
+### 2a. Branch Check
+
+Skip this step when the repo's `CLAUDE.md` states a different branching workflow, such as trunk-based development.
+
+Check the current branch. When it is `main` or `master`, create a branch before committing: `git switch -c <name>`. Name it after the ticket ID and a short slug when a ticket exists. Never commit on the default branch.
+
 ### 2b. Ticket Check
 
 Skip this step when step 2 found a ticket, the repo has no issue tracker (`docs/agents/issue-tracker.md` is absent), or the user said not to use one.

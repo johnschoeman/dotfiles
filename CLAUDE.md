@@ -10,7 +10,7 @@ Personal dotfiles for NixOS, Ubuntu, and macOS. All platforms should work equall
 
 **Rebuild NixOS after changes:**
 ```bash
-nh os switch /home/john/dotfiles/nixos -- --impure
+nh os switch /home/john/dotfiles/nixos
 # or use the fish alias: nrs
 ```
 
@@ -52,21 +52,11 @@ gitmessage             # Commit message template
 |------|-----------------|-------|
 | NixOS system | `nixos/configuration.nix` | Packages, services, hardware |
 | User packages | `nixos/home/home.nix` | Home-manager entry point |
-| Fish shell | `nixos/home/fish.nix` | Aliases, functions, integrations |
+| Fish shell | `fish/common.fish`, `nixos/home/fish.nix` | Shared config, Nix-only aliases |
 | Helix editor | `nixos/home/helix.nix` | Primary editor, LSP config |
 | Hyprland | `hypr/hyprland.conf` | Window manager keybindings |
 | Waybar | `waybar/style.css` | Status bar styling |
-| Git | `gitconfig` | Aliases, user info |
-
-## Git Workflow
-
-Commit only when the user prompts (e.g. `/commit`). Never commit unprompted.
-
-Always use the `/commit` skill to create a commit.
-
-Run `git push`, `checkout`, `merge` and `rebase` only when the user asks.
-
-**Never:** Amend, reset or force-push without an explicit request.
+| Git | `nixos/home/git.nix` (NixOS), `gitconfig` (Ubuntu, macOS) | Aliases, user info |
 
 ## Conventions
 
@@ -84,7 +74,7 @@ Run `git push`, `checkout`, `merge` and `rebase` only when the user asks.
 
 **Add a Hyprland keybinding:** Edit `hypr/hyprland.conf`, reload Hyprland
 
-**Modify shell aliases:** Edit `nixos/home/fish.nix`, then rebuild
+**Modify shell aliases:** Shared aliases go in `fish/common.fish` (applies in a new shell). Nix-only aliases go in `nixos/home/fish.nix`, then rebuild
 
 **Track work:** Multica project `dotfiles` (`multica issue ...`).
 

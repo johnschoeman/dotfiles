@@ -9,9 +9,11 @@
 ## Workflow & Safety
 
 - Commit only when explicitly prompted (e.g. `/commit`). **Never** commit unprompted.
+- Run `git push`, `checkout`, `merge` and `rebase` only when asked.
+- Never amend, reset or force-push without an explicit request.
+- A repo's `CLAUDE.md` overrides the git defaults above where it states a different workflow.
 - Always run tests before announcing a task is complete.
 - When creating new files, ask before creating directories.
-  - Exception: create and delete directories under `openspec/` without asking.
 
 ## Docs Voice
 
