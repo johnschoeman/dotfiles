@@ -7,6 +7,7 @@
 - Docs Layout Steps
 - CLAUDE.md Generation
 - Git Workflow
+- Standards
 - Agent Skills
 - OpenSpec
 - Gitignore Entries
@@ -21,6 +22,7 @@ A **component** is a unit `repo-setup` can set up. `scripts/component-status.sh`
 | `.claude/` | Core |
 | `.gitignore` | Core |
 | `docs layout` | Core |
+| `standards` | Core |
 | `agent skills` | Core |
 | `OpenSpec` | Add-on |
 
@@ -46,6 +48,7 @@ project/
 └── docs/
     ├── adr/           # Architecture decision records
     ├── agents/        # Written by /setup-matt-pocock-skills
+    ├── standards/     # Coding standards copied from templates
     └── CONTRIBUTING.md
 ```
 
@@ -96,6 +99,49 @@ Run `git push`, `checkout`, `merge` and `rebase` only when the user asks.
 
 **Never:** Amend, reset or force-push without an explicit request.
 ````
+
+## Standards
+
+The `standards` row is `ok` when `docs/standards/` holds at least one `*-standard.md` file and `CLAUDE.md` mentions `docs/standards`. It is `misconfigured` when standards exist and the pointer is missing. It is `absent` when no standard file exists.
+
+Templates live in [templates/docs/standards/](templates/docs/standards/). The repo owns its copies. There is no sync, no footer and no re-pull.
+
+| Template | File | Applies to |
+|----------|------|------------|
+| General code | `general-code-standard.md` | Every repo |
+| Bash/shell | `bash-shell-coding-standard.md` | Shell scripts |
+| Python | `python-coding-standard.md` | Python code |
+| Markdown | `markdown-standard.md` | Docs, READMEs, skills, agent instructions |
+| OpenSpec specs | `openspec-spec-standard.md` | Repos with `openspec/` |
+
+### Standards Workflow
+
+Run when the user says Yes to the `standards` row, or to all remaining.
+
+1. Read the `std_*` signals from `scripts/component-status.sh`. They are file counts and an `openspec/` check.
+2. Assign each template a verdict:
+
+   | Template | Recommend | Optional |
+   |----------|-----------|----------|
+   | General code | Always | |
+   | Bash/shell | `std_shell` is 1 or more | `std_shell` is 0 |
+   | Python | `std_python` is 1 or more | `std_python` is 0 |
+   | Markdown | `std_markdown` is 3 or more | Fewer than 3 |
+   | OpenSpec specs | `std_openspec` is yes | `openspec/` absent |
+
+3. Ask one multi-select `AskUserQuestion`. Show each template with its verdict and the signal behind it. Pre-select the Recommend rows only in the question text. Select nothing without the user's answer.
+4. Create `docs/standards/` when absent.
+5. Copy each approved template that is not already present. Never overwrite an existing file. Copy `README.md` once.
+6. Add this line to `CLAUDE.md` when it has no `docs/standards` mention. Show the line and apply it on approval:
+
+   ```
+   Before writing or reviewing code, read the matching file in `docs/standards/`, then its addendum if present.
+   ```
+
+7. Name each detected language with no template, such as Nix, Rust or TypeScript, under `Next steps` as "no standard template". Create no placeholders.
+8. Create an addendum only when the user asks. State its purpose: repo-specific rules and `## Overrides`.
+
+Use a path reference in the pointer. Never use an `@` import.
 
 ## Agent Skills
 

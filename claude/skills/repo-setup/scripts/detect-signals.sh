@@ -6,7 +6,8 @@
 # Output: one signal per line, four tab-separated fields:
 #   Signal<TAB>key<TAB>value<TAB>reason (empty except for template)
 # Keys: template (value simple or full, with the reason), spec_tool,
-# openspec_dir, openspec_cli, openspec_skills.
+# openspec_dir, openspec_cli, openspec_skills, std_python, std_shell,
+# std_markdown (file counts), std_openspec (yes or no).
 # Exit 0 whenever the script ran.
 #
 # Notes: reads files only. Makes no network calls.
@@ -71,7 +72,21 @@ template_signal() {
   printf 'Signal\ttemplate\t%s\t%s\n' "$choice" "$reason"
 }
 
+count_ext() {
+  local files
+  if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    files="$(git ls-files --cached --others --exclude-standard)"
+  else
+    files="$(find . \( -name .git -o -name node_modules -o -name dist -o -name vendor \) -prune -o -type f -print | sed 's|^\./||')"
+  fi
+  printf '%s\n' "$files" | grep -Ev '(^|/)(node_modules|dist|vendor)/' | grep -Ec "\.($1)$" || true
+}
+
 template_signal
+signal std_python "$(count_ext 'py')"
+signal std_shell "$(count_ext 'sh|bash')"
+signal std_markdown "$(count_ext 'md')"
+signal std_openspec "$(yes_no test -d openspec)"
 signal spec_tool "$(detect_spec_tool)"
 signal openspec_dir "$(yes_no test -d openspec)"
 signal openspec_cli "$(yes_no command -v openspec)"

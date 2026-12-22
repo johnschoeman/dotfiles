@@ -6,8 +6,8 @@
 # Output: one component per line, four tab-separated fields:
 #   Component<TAB>name<TAB>status<TAB>detail
 # status is ok, absent, misconfigured, differs or n/a. Rows come in board order:
-# CLAUDE.md, .claude/, .gitignore, docs layout, agent skills, OpenSpec. After
-# the rows it
+# CLAUDE.md, .claude/, .gitignore, docs layout, standards, agent skills,
+# OpenSpec. After the rows it
 # prints the Signal lines of detect-signals.sh unchanged. Exit 0 whenever the
 # script ran.
 #
@@ -94,6 +94,20 @@ docs_row() {
   fi
 }
 
+# Standards are copies of templates. ok needs one standard file and a
+# CLAUDE.md pointer to docs/standards.
+standards_row() {
+  local count=0
+  [[ -d docs/standards ]] && count="$(find docs/standards -maxdepth 1 -name '*-standard.md' | wc -l | tr -d ' ')"
+  if (( count == 0 )); then
+    row "standards" absent "no docs/standards/ files"
+  elif ! grep -q 'docs/standards' CLAUDE.md 2>/dev/null; then
+    row "standards" misconfigured "$count standards, no CLAUDE.md pointer"
+  else
+    row "standards" ok "$count standards, CLAUDE.md pointer present"
+  fi
+}
+
 # The agent-skills config is written by /setup-matt-pocock-skills.
 agent_skills_row() {
   if [[ -f docs/agents/issue-tracker.md ]] && grep -q '^## Agent skills' CLAUDE.md 2>/dev/null; then
@@ -125,6 +139,7 @@ claude_md_row
 claude_dir_row
 gitignore_row
 docs_row
+standards_row
 agent_skills_row
 openspec_row
 # Pass the signals through so the caller need not run detect-signals.sh again.

@@ -51,6 +51,7 @@ check_gitignore() {
 
 report_docs_folders() {
   [[ -d docs/adr ]] && finding Info "docs/adr/" "exists" ""
+  [[ -d docs/standards ]] && finding Info "docs/standards/" "exists" ""
   return 0
 }
 

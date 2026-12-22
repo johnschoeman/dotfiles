@@ -22,6 +22,7 @@ repo-setup: sets up a git repository for Claude Code. Includes:
 - CLAUDE.md and Claude Code settings
 - .gitignore
 - Docs folder
+- Coding standards
 - Agent skills config
 - OpenSpec
 
@@ -34,6 +35,7 @@ GLOSSARY.md
 docs/
   adr/
   CONTRIBUTING.md
+  standards/
 openspec/
 
 It shows a status board, then asks about each component that needs work, one at a time.
@@ -55,7 +57,7 @@ Skip a phase with nothing to do: `[n/4] [phase]: skipped, [reason].`
 
 ## Board
 
-Print after Scan. One row per component, in this order: `CLAUDE.md`, `.claude/`, `.gitignore`, `docs layout`, `agent skills`, `OpenSpec`. Groups: Setup is the first three, Docs is `docs layout` and `agent skills`, Add-ons is `OpenSpec`.
+Print after Scan. One row per component, in this order: `CLAUDE.md`, `.claude/`, `.gitignore`, `docs layout`, `standards`, `agent skills`, `OpenSpec`. Groups: Setup is the first three, Docs is `docs layout`, `standards` and `agent skills`, Add-ons is `OpenSpec`.
 
 ```
 | Group | Component | Status | Detail |
@@ -77,6 +79,7 @@ Use these sentences, one per component, in every prompt.
 | .claude/ | The .claude/ folder holds the project's Claude permissions, such as denying reads of secrets. |
 | .gitignore | .gitignore keeps secrets and local files out of git. |
 | docs layout | The docs layout adds docs/adr/ for decisions, a contributing guide and a root GLOSSARY.md for your domain terms. |
+| standards | The standards folder holds coding conventions for your languages, copied from templates you pick, so Claude and you follow the same rules. |
 | agent skills | The agent skills config tells the engineering skills where your issue tracker, triage labels and domain docs live. |
 | OpenSpec | OpenSpec tracks proposed changes as spec files in your repo. Its skills install once per machine. |
 

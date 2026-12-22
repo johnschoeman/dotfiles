@@ -1,12 +1,12 @@
 ---
 name: repo-setup
-description: Set up or audit Claude Code infrastructure for a project. Shows a status board of CLAUDE.md, .claude/, .gitignore, docs layout, agent skills config and OpenSpec, then asks about each component that needs work. Use when initializing a new project, saying "setup repo", or reviewing a project's Claude config.
+description: Set up or audit Claude Code infrastructure for a project. Shows a status board of CLAUDE.md, .claude/, .gitignore, docs layout, coding standards, agent skills config and OpenSpec, then asks about each component that needs work. Use when initializing a new project, saying "setup repo", or reviewing a project's Claude config.
 disable-model-invocation: true
 ---
 
 Set up Claude Code infrastructure, or check and extend an existing setup. Run `/repo-setup` from any project. The same flow serves a new repo and a populated one.
 
-This skill owns the infrastructure: `CLAUDE.md` presence, `.claude/settings.json`, `.gitignore`, the docs layout, the agent skills config and OpenSpec. Layout: [REFERENCE.md](REFERENCE.md#standard-layout). It checks that `CLAUDE.md` exists, not its quality. Quality of `CLAUDE.md`, READMEs, rules and references belongs to [repo-context-audit](../repo-context-audit/SKILL.md).
+This skill owns the infrastructure: `CLAUDE.md` presence, `.claude/settings.json`, `.gitignore`, the docs layout, the coding standards, the agent skills config and OpenSpec. Layout: [REFERENCE.md](REFERENCE.md#standard-layout). It checks that `CLAUDE.md` exists, not its quality. Quality of `CLAUDE.md`, READMEs, rules and references belongs to [repo-context-audit](../repo-context-audit/SKILL.md).
 
 ## Output
 
@@ -55,10 +55,11 @@ Write nothing, and run no init command, before a Yes on that row or a Yes to all
 | `.claude/` | [settings](templates/.claude/settings.json) | Copy `settings.json` when absent. Fix invalid JSON in place. Never overwrite a valid file |
 | `.gitignore` | [REFERENCE.md](REFERENCE.md#gitignore-entries) | Create it or append the missing entries |
 | `docs layout` | [REFERENCE.md](REFERENCE.md#docs-layout-steps), templates in [templates/docs/](templates/docs/) | Create the absent items: `docs/adr/`, the contributing guide, `GLOSSARY.md` at the repo root. NEVER edit, move or delete existing content |
+| `standards` | [REFERENCE.md](REFERENCE.md#standards), templates in [templates/docs/standards/](templates/docs/standards/) | Run the [standards workflow](REFERENCE.md#standards-workflow): detect, propose, copy approved templates, add the `CLAUDE.md` pointer |
 | `agent skills` | [REFERENCE.md](REFERENCE.md#agent-skills) | Skills with `disable-model-invocation` cannot be invoked from here. List `/setup-matt-pocock-skills` under `Next steps` and mark the row done |
 | `OpenSpec` | [REFERENCE.md](REFERENCE.md#openspec) | Run the OpenSpec init |
 
-Analyze the codebase before writing `CLAUDE.md` or the contributing guide: language, frameworks, build, test and lint commands, directory structure and `git log --oneline -20`.
+Analyze the codebase before writing `CLAUDE.md`, the contributing guide or choosing standards: language, frameworks, build, test and lint commands, directory structure and `git log --oneline -20`.
 
 After the last row, run `scripts/component-status.sh` again. List each row that was applied and is still not `✓ ok` under `Needs your attention`.
 
