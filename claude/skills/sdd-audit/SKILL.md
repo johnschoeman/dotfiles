@@ -2,6 +2,7 @@
 name: sdd-audit
 description: Grade a Software Design Document markdown file against the sdd-write template, and separately review its design-content depth. Use when asked to audit, review or grade an SDD or design doc, or to check whether one is ready for implementation.
 argument-hint: <SDD file path>
+disable-model-invocation: true
 ---
 
 # SDD Audit

@@ -1,6 +1,7 @@
 ---
 name: repo-context-audit
 description: Audit the content quality of what Claude reads in a repo — CLAUDE.md, directory READMEs, .claude/rules and .claude/references. Reports Problems, Gaps and Suggestions with a fix for each. Use when reviewing a repo's Claude context or checking CLAUDE.md size or quality.
+disable-model-invocation: true
 ---
 
 Audit the content quality of a repo's Claude-facing context. Report findings only. Write nothing.

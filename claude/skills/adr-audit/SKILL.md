@@ -2,6 +2,7 @@
 name: adr-audit
 description: Grade an Architecture Decision Record (ADR) markdown file against the adr-write template, and separately review the quality of the decision record. Use when asked to audit, review or grade an ADR or decision record, or to check whether one is ready to accept.
 argument-hint: <ADR file path>
+disable-model-invocation: true
 ---
 
 # ADR Audit
