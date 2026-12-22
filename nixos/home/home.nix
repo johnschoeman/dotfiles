@@ -94,6 +94,7 @@
 
     # language servers / editor tools
     fish-lsp           # Fish LSP
+    shellcheck         # shell script linter
 
     # utilities
     bat                # syntax-highlighted cat
