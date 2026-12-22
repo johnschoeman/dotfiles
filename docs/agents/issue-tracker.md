@@ -4,6 +4,7 @@ Issues live in Multica, workspace `cygnus-x-1-zlxg`, project `dotfiles` (ID `03a
 
 ## Conventions
 
+- Ticket IDs: `T-<n>`, for example `T-30`. Put the ID first in commit titles.
 - Create: `multica issue create --project 03a306ac-c2f3-49e5-ba8d-ddb9bd92ce55 --title "..." --description-file <file>`
 - Read: `multica issue get <id>`
 - List: `multica issue list`

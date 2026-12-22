@@ -8,6 +8,7 @@
 - CLAUDE.md Generation
 - Git Workflow
 - Standards
+- Commit-Message Skill
 - Agent Skills
 - OpenSpec
 - Gitignore Entries
@@ -23,6 +24,7 @@ A **component** is a unit `repo-setup` can set up. `scripts/component-status.sh`
 | `.gitignore` | Core |
 | `docs layout` | Core |
 | `standards` | Core |
+| `commit-message skill` | Core |
 | `agent skills` | Core |
 | `OpenSpec` | Add-on |
 
@@ -44,7 +46,9 @@ project/
 ├── CLAUDE.md          # Always-loaded context
 ├── GLOSSARY.md        # Domain terms
 ├── .claude/
-│   └── settings.json  # Permissions
+│   ├── settings.json  # Permissions
+│   └── skills/
+│       └── commit-message/  # Repo-owned copy of the global skill
 └── docs/
     ├── adr/           # Architecture decision records
     ├── agents/        # Written by /setup-matt-pocock-skills
@@ -142,6 +146,22 @@ Run when the user says Yes to the `standards` row, or to all remaining.
 8. Create an addendum only when the user asks. State its purpose: repo-specific rules and `## Overrides`.
 
 Use a path reference in the pointer. Never use an `@` import.
+
+## Commit-Message Skill
+
+The repo's `.claude/skills/commit-message/SKILL.md` takes precedence over the global `commit-message` skill. The global `commit` skill reads the repo copy by path when it exists and falls back to the global skill otherwise.
+
+Format: a title of 50 characters or fewer, then `Why:` and `This commit:` sections, wrapped at 72. When `docs/agents/issue-tracker.md` exists, the title starts with the ticket ID.
+
+The `commit-message skill` row is `ok` when the repo copy exists and `absent` otherwise. There is no divergence check. Never overwrite an existing copy.
+
+Ticket ID source, in order:
+
+1. A ticket ID convention in `docs/agents/issue-tracker.md`, such as `Ticket IDs: T-<n>`.
+2. A match of `[A-Z][A-Z0-9]*-[0-9]+` in the branch name.
+3. An ID the user names.
+
+When the board detail says the tracker doc has no Ticket ID line, add the line under `Needs your attention`. Do not edit that doc without approval.
 
 ## Agent Skills
 

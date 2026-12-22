@@ -23,6 +23,7 @@ repo-setup: sets up a git repository for Claude Code. Includes:
 - .gitignore
 - Docs folder
 - Coding standards
+- Commit-message skill
 - Agent skills config
 - OpenSpec
 
@@ -31,6 +32,8 @@ CLAUDE.md
 GLOSSARY.md
 .claude/
   settings.json
+  skills/
+    commit-message/
 .gitignore
 docs/
   adr/
@@ -57,12 +60,12 @@ Skip a phase with nothing to do: `[n/4] [phase]: skipped, [reason].`
 
 ## Board
 
-Print after Scan. One row per component, in this order: `CLAUDE.md`, `.claude/`, `.gitignore`, `docs layout`, `standards`, `agent skills`, `OpenSpec`. Groups: Setup is the first three, Docs is `docs layout`, `standards` and `agent skills`, Add-ons is `OpenSpec`.
+Print after Scan. One row per component, in this order: `CLAUDE.md`, `.claude/`, `.gitignore`, `docs layout`, `standards`, `commit-message skill`, `agent skills`, `OpenSpec`. Groups: Setup is the first three, Docs is `docs layout`, `standards` and `agent skills`, Skills is `commit-message skill`, Add-ons is `OpenSpec`.
 
 ```
 | Group | Component | Status | Detail |
 |-------|-----------|--------|--------|
-| [Setup or Docs or Add-ons] | [component] | [✓ ok | ○ not installed | ! misconfigured | – not applicable] | [detail] |
+| [Setup or Docs or Skills or Add-ons] | [component] | [✓ ok | ○ not installed | ! misconfigured | – not applicable] | [detail] |
 
 Rules and references are checked by /repo-context-audit.
 ```
@@ -80,6 +83,7 @@ Use these sentences, one per component, in every prompt.
 | .gitignore | .gitignore keeps secrets and local files out of git. |
 | docs layout | The docs layout adds docs/adr/ for decisions, a contributing guide and a root GLOSSARY.md for your domain terms. |
 | standards | The standards folder holds coding conventions for your languages, copied from templates you pick, so Claude and you follow the same rules. |
+| commit-message skill | The commit-message skill writes commit messages in the Why and This commit format, and puts the ticket ID on the title when the repo tracks tickets. |
 | agent skills | The agent skills config tells the engineering skills where your issue tracker, triage labels and domain docs live. |
 | OpenSpec | OpenSpec tracks proposed changes as spec files in your repo. Its skills install once per machine. |
 

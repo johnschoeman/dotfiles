@@ -29,27 +29,28 @@ If no changes are staged or modified, inform the user and stop.
 - What is the nature of the changes? (new feature, fix, refactor, docs, etc.)
 - Why were these changes made? (infer from context)
 - Are there files to exclude? (runtime theme changes, unrelated edits, secrets)
+- Is there a ticket? Look in the ID convention in `docs/agents/issue-tracker.md`, the branch name, the conversation and the user's request.
+
+### 2b. Ticket Check
+
+Skip this step when step 2 found a ticket, the repo has no issue tracker (`docs/agents/issue-tracker.md` is absent), or the user said not to use one.
+
+When there is no ticket, ask the user before committing, with `AskUserQuestion`. Options:
+
+- **Create a ticket (Recommended):** create one in the repo's tracker, following `docs/agents/issue-tracker.md`. Title it from the commit summary, put the Why text in the description and add it to the repo's project when one exists. Leave the status and assignee at their defaults. Use the new ID in the commit title.
+- **Existing ticket:** the user gives an ID.
+- **No ticket:** commit without an ID.
+
+Never create a ticket without an answer. Do not ask again in the same session for commits the user already waived.
 
 ### 3. Write Commit Message
 
-Format:
+Compose the message with the repo's `commit-message` skill:
 
-```
-<title - imperative mood, MUST be ≤50 chars>
+- Repo has `.claude/skills/commit-message/SKILL.md`: read it and follow it. It takes precedence.
+- Otherwise: follow the global `commit-message` skill.
 
-Why:
-
-<brief motivation, MUST hard-wrap at 72 chars>
-
-This commit:
-
-- <bullet points, MUST hard-wrap at 72 chars>
-- <only uncommitted changes, not already-committed work>
-```
-
-**Title:** imperative mood, no period, capitalize first letter. No prefix — just a clear summary. **ALWAYS stay within 50 characters — no exceptions.** Count the characters before writing.
-
-**Body:** explain WHY not just WHAT, bullet points for multiple changes. **ALWAYS hard-wrap every line at 72 characters — no exceptions.** This includes bullet points, prose, and the "Why:" section.
+Use the ticket ID from step 2 or the answer to step 2b. The skill derives the ID the same way. Both keep the title within 50 characters, ID included.
 
 ### 4. Stage and Commit
 
