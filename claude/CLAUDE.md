@@ -13,7 +13,9 @@
 - Never amend, reset or force-push without an explicit request.
 - A repo's `CLAUDE.md` overrides the git defaults above where it states a different workflow.
 - Always run tests before announcing a task is complete.
-- When creating new files, ask before creating directories.
+- Create a directory without asking when it follows a pattern the repo already has, such as a per-item fixture or test folder. Ask before creating a new top-level directory or one that sets a new structure.
+- When pinning a Nix tool or package version, pick one the nixpkgs binary cache already serves. Check with `nix build --dry-run`. Never pin a newer version that builds from source.
+- Never run an interpreter (`python`, `python3`, `node`, `ruby`, `perl`) in a Bash call unless it runs a script file you wrote. A bare `python3 -` waits on stdin and hangs the call. Edit files with the Edit tool and parse JSON with `jq`.
 
 ## Docs Voice
 
