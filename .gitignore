@@ -16,6 +16,7 @@ waybar/colors.css
 rofi/colors.rasi
 hyprlock/colors.conf
 mako/config
+helix/config.toml
 
 data/
 

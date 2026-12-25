@@ -87,9 +87,10 @@ set_theme() {
     [tokyo_night]=tokyonight
   )
   helix_name="${helix_map[$name]:-$name}"
+  helix_base="$HOME/dotfiles/helix/base.toml"
   helix_config="$HOME/dotfiles/helix/config.toml"
-  if [[ -f "$helix_config" ]]; then
-    sed -i "s/^theme = .*/theme = \"$helix_name\"/" "$helix_config"
+  if [[ -f "$helix_base" ]]; then
+    { printf 'theme = "%s"\n\n' "$helix_name"; cat "$helix_base"; } > "$helix_config"
   fi
 
   notify-send -a "Theme" "Theme switched" "$name"

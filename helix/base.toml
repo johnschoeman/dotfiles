@@ -1,5 +1,3 @@
-theme = "nord"
-
 [editor]
 bufferline = "multiple"
 cursorline = true

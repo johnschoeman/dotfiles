@@ -58,7 +58,7 @@ On a fresh build (or if any of these files are missing), the `themeDefaults` act
 
 **Zellij** — `sed` replaces the `theme "..."` line in `config.kdl`. Uses hyphen-separated names (`catppuccin-frappe`). No live reload; applies to new sessions only.
 
-**Helix** — `sed` replaces the `theme = "..."` line in `config.toml`. Uses Helix built-in theme names, which mostly match the canonical underscore format. Two exceptions need mapping: `gruvbox_dark` → `gruvbox`, `tokyo_night` → `tokyonight`. No automatic live reload, but `space t` (`:config-reload`) picks up changes in a running instance.
+**Helix** — the script writes `helix/config.toml` from a `theme = "..."` line plus `helix/base.toml`. `helix/config.toml` is gitignored (generated file). Uses Helix built-in theme names, which mostly match the canonical underscore format. Two exceptions need mapping: `gruvbox_dark` → `gruvbox`, `tokyo_night` → `tokyonight`. No automatic live reload, but `space t` (`:config-reload`) picks up changes in a running instance.
 
 **Waybar** — `style.css` imports `colors.css` via `@import`. The script creates a relative symlink from `colors.css` → `themes/<name>.css`, then sends `SIGUSR2` to Waybar for instant reload. Theme CSS files map each theme's palette onto Catppuccin semantic color names (`@define-color base`, `@define-color text`, etc.), so `style.css` uses one set of variable names regardless of theme. `colors.css` is gitignored.
 
@@ -88,7 +88,8 @@ Each tool has its own naming convention. The script starts with the canonical un
 
 ```
 scripts/theme-select.sh           # Main script
-helix/config.toml                 # Mutable helix config (mkOutOfStoreSymlink)
+helix/config.toml                 # Generated: theme + base (gitignored, mkOutOfStoreSymlink)
+helix/base.toml                   # Non-theme helix settings
 helix/languages.toml              # Mutable helix languages (mkOutOfStoreSymlink)
 zellij/config.kdl                 # Mutable zellij config (mkOutOfStoreSymlink)
 yazi/theme.toml                   # Mutable yazi theme (mkOutOfStoreSymlink)
