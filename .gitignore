@@ -17,6 +17,7 @@ rofi/colors.rasi
 hyprlock/colors.conf
 mako/config
 helix/config.toml
+yazi/theme.toml
 
 data/
 

@@ -95,6 +95,16 @@ set_theme() {
     pkill -USR1 -x "hx|.hx-wrapped" || true
   fi
 
+  # Update Yazi flavor (running instances reload instantly)
+  declare -A yazi_map=(
+    [solarized-light]=solarized
+  )
+  yazi_name="${yazi_map[$zellij_name]:-$zellij_name}"
+  yazi_theme="$HOME/dotfiles/yazi/theme.toml"
+  if [[ -d "$HOME/dotfiles/yazi/flavors/$yazi_name.yazi" ]]; then
+    printf '[flavor]\ndark = "%s"\nlight = "%s"\n' "$yazi_name" "$yazi_name" > "$yazi_theme"
+  fi
+
   notify-send -a "Theme" "Theme switched" "$name"
 }
 
