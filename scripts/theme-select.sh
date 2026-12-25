@@ -91,6 +91,8 @@ set_theme() {
   helix_config="$HOME/dotfiles/helix/config.toml"
   if [[ -f "$helix_base" ]]; then
     { printf 'theme = "%s"\n\n' "$helix_name"; cat "$helix_base"; } > "$helix_config"
+    # SIGUSR1 makes running instances reload their config
+    pkill -USR1 -x "hx|.hx-wrapped" || true
   fi
 
   notify-send -a "Theme" "Theme switched" "$name"

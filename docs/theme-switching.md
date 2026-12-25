@@ -21,7 +21,7 @@ The canonical name format uses underscores (Alacritty convention). Other tools n
 | Name | Notes |
 | Alacritty | instant |
 | Zellij | new only |
-| Helix | new only, reload with space+T |
+| Helix | instant (SIGUSR1 reload) |
 | Waybar | instant |
 | Rofi | next launch |
 | Yazi | instant |
@@ -58,7 +58,7 @@ On a fresh build (or if any of these files are missing), the `themeDefaults` act
 
 **Zellij** — `sed` replaces the `theme "..."` line in `config.kdl`. Uses hyphen-separated names (`catppuccin-frappe`). No live reload; applies to new sessions only.
 
-**Helix** — the script writes `helix/config.toml` from a `theme = "..."` line plus `helix/base.toml`. `helix/config.toml` is gitignored (generated file). Uses Helix built-in theme names, which mostly match the canonical underscore format. Two exceptions need mapping: `gruvbox_dark` → `gruvbox`, `tokyo_night` → `tokyonight`. No automatic live reload, but `space t` (`:config-reload`) picks up changes in a running instance.
+**Helix** — the script writes `helix/config.toml` from a `theme = "..."` line plus `helix/base.toml`. `helix/config.toml` is gitignored (generated file). Uses Helix built-in theme names, which mostly match the canonical underscore format. Two exceptions need mapping: `gruvbox_dark` → `gruvbox`, `tokyo_night` → `tokyonight`. The script sends `SIGUSR1` to running `hx` processes, which reload their config. `space t` (`:config-reload`) does the same by hand.
 
 **Waybar** — `style.css` imports `colors.css` via `@import`. The script creates a relative symlink from `colors.css` → `themes/<name>.css`, then sends `SIGUSR2` to Waybar for instant reload. Theme CSS files map each theme's palette onto Catppuccin semantic color names (`@define-color base`, `@define-color text`, etc.), so `style.css` uses one set of variable names regardless of theme. `colors.css` is gitignored.
 
