@@ -105,6 +105,20 @@ set_theme() {
     printf '[flavor]\ndark = "%s"\nlight = "%s"\n' "$yazi_name" "$yazi_name" > "$yazi_theme"
   fi
 
+  # Update Herdr theme (running server reloads on request)
+  declare -A herdr_map=(
+    [catppuccin-frappe]=catppuccin
+    [gruvbox-dark]=gruvbox
+    [solarized-light]=solarized-light
+  )
+  herdr_name="${herdr_map[$zellij_name]:-$zellij_name}"
+  herdr_base="$HOME/dotfiles/herdr/base.toml"
+  herdr_config="$HOME/dotfiles/herdr/config.toml"
+  if [[ -f "$herdr_base" ]]; then
+    { cat "$herdr_base"; printf '\n[theme]\nname = "%s"\n' "$herdr_name"; } > "$herdr_config"
+    herdr server reload-config >/dev/null 2>&1 || true
+  fi
+
   notify-send -a "Theme" "Theme switched" "$name"
 }
 

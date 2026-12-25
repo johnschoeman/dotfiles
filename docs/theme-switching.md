@@ -1,6 +1,6 @@
 # Theme Switching
 
-Runtime theme switching across Alacritty, Zellij, Helix, Waybar, Rofi, Yazi, Mako, and Hyprlock via a single script, bound to `Super+T`.
+Runtime theme switching across Alacritty, Zellij, Helix, Waybar, Rofi, Yazi, Herdr, Mako, and Hyprlock via a single script, bound to `Super+T`.
 
 ## Supported Themes
 
@@ -25,6 +25,7 @@ The canonical name format uses underscores (Alacritty convention). Other tools n
 | Waybar | instant |
 | Rofi | next launch |
 | Yazi | instant |
+| Herdr | instant (`herdr server reload-config`) |
 | Mako | instant |
 | Hyperlock | next lock |
 
@@ -63,6 +64,8 @@ On a fresh build (or if any of these files are missing), the `themeDefaults` act
 **Waybar** — `style.css` imports `colors.css` via `@import`. The script creates a relative symlink from `colors.css` → `themes/<name>.css`, then sends `SIGUSR2` to Waybar for instant reload. Theme CSS files map each theme's palette onto Catppuccin semantic color names (`@define-color base`, `@define-color text`, etc.), so `style.css` uses one set of variable names regardless of theme. `colors.css` is gitignored.
 
 **Yazi** — the script writes `yazi/theme.toml` (gitignored, generated) with `[flavor]` `dark` and `light` set to the flavor named after the Zellij theme. Flavors are vendored in `yazi/flavors/` and linked to `~/.config/yazi/flavors` (`mkOutOfStoreSymlink`). `solarized-light` maps to the `solarized` flavor, which is dark. Yazi watches for config changes and reloads instantly.
+**Herdr** — the script writes `herdr/config.toml` (gitignored, generated) from `herdr/base.toml` plus a `[theme]` block, then runs `herdr server reload-config`. Uses Herdr built-in theme names. Exceptions: `catppuccin-frappe` → `catppuccin`, `gruvbox-dark` → `gruvbox`.
+
 
 **Rofi** — `theme.rasi` imports `colors.rasi` via `@import`. The script creates a relative symlink from `colors.rasi` → `themes/<name>.rasi`. Same color variable pattern as Waybar — each theme maps its palette onto Catppuccin semantic names. Config references the repo file directly (string path in `programs.rofi.theme`), so it stays mutable. Applies on next rofi launch. `colors.rasi` is gitignored.
 
@@ -94,6 +97,8 @@ helix/languages.toml              # Mutable helix languages (mkOutOfStoreSymlink
 zellij/config.kdl                 # Mutable zellij config (mkOutOfStoreSymlink)
 yazi/theme.toml                   # Generated: flavor selection (gitignored, mkOutOfStoreSymlink)
 yazi/flavors/                     # Vendored yazi flavors (mkOutOfStoreSymlink)
+herdr/config.toml                 # Generated: base + theme (gitignored, mkOutOfStoreSymlink)
+herdr/base.toml                   # Non-theme herdr settings
 waybar/colors.css                 # Symlink to active theme (gitignored)
 waybar/themes/*.css               # Per-theme color definitions
 waybar/style.css                  # Imports colors.css
@@ -124,4 +129,5 @@ nixos/home/zellij.nix             # Zellij config (mkOutOfStoreSymlink)
 6. Verify the theme exists as a Zellij built-in and a Helix built-in
 7. If the Helix built-in name differs from the underscore name, add an entry to `helix_map` in the script
 8. Add a flavor folder `yazi/flavors/<kebab-name>.yazi` (`flavor.toml`, `tmtheme.xml`, licenses). Map it in `yazi_map` when the name differs
-9. Add the name to the `CURATED` array in `scripts/theme-select.sh`
+9. Add the name to `herdr_map` when it differs from a Herdr built-in theme name
+10. Add the name to the `CURATED` array in `scripts/theme-select.sh`

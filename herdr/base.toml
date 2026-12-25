@@ -1,9 +1,6 @@
 onboarding = false
-# herdr config — symlinked to ~/.config/herdr/config.toml
+# herdr base config — theme-select.sh appends [theme] and writes herdr/config.toml
 # Docs: https://herdr.dev/tui/docs/config-reference/
-
-[theme]
-name = "catppuccin"
 
 [terminal]
 default_shell = "fish"
