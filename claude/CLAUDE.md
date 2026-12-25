@@ -8,10 +8,9 @@
 
 ## Workflow & Safety
 
-- Commit only when explicitly prompted (e.g. `/commit`). **Never** commit unprompted.
-- Run `git push`, `checkout`, `merge` and `rebase` only when asked.
 - Never amend, reset or force-push without an explicit request.
-- A repo's `CLAUDE.md` overrides the git defaults above where it states a different workflow.
+- Follow the repo's `## Git Workflow` section in `CLAUDE.md` for when to commit, push, merge and rebase.
+- When a repo states no git workflow, ask before `git commit`, `git push`, `checkout`, `merge` and `rebase`. Never push to the default branch.
 - Always run tests before announcing a task is complete.
 - Create a directory without asking when it follows a pattern the repo already has, such as a per-item fixture or test folder. Ask before creating a new top-level directory or one that sets a new structure.
 - When pinning a Nix tool or package version, pick one the nixpkgs binary cache already serves. Check with `nix build --dry-run`. Never pin a newer version that builds from source.

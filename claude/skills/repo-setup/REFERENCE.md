@@ -24,6 +24,7 @@ A **component** is a unit `repo-setup` can set up. `scripts/component-status.sh`
 | `.gitignore` | Core |
 | `docs layout` | Core |
 | `standards` | Core |
+| `git workflow` | Core |
 | `commit-message skill` | Core |
 | `agent skills` | Core |
 | `OpenSpec` | Add-on |
@@ -84,7 +85,7 @@ Generate `CLAUDE.md` at the project root from the selected template. Standard se
 - **Where to Look**: routing table mapping task types to directories
 - **Common Tasks**: how to add a feature, endpoint or component, if the codebase has a repeatable pattern
 - **Gotchas**: non-obvious things that cause mistakes
-- **Git Workflow**: only rules specific to this repo, per [Git Workflow](#git-workflow)
+- **Git Workflow**: required, per [Git Workflow](#git-workflow)
 
 Skip sections that are not meaningful for the repo. Skip a Behavioral Rule that `~/.claude/CLAUDE.md` already states.
 
@@ -92,13 +93,17 @@ Capture coding guidelines as directives in Conventions: "Always use X", "Never d
 
 ## Git Workflow
 
-The global `~/.claude/CLAUDE.md` holds the git safety defaults. Do not repeat them. Add a Git Workflow section to the repo's `CLAUDE.md` only for rules that differ or add to them:
+Every repo's `CLAUDE.md` holds a `## Git Workflow` section. The global `~/.claude/CLAUDE.md` holds only the git safety floor. Do not repeat it. Ask the user for each field, written as `- **<Label>:** <value>`:
 
-- Branching model, such as trunk-based or feature branches
-- PR and merge style
-- Ticket and commit conventions the repo requires
+- **Integration:** PR against the default branch with CI, or direct to the default branch
+- **Merges:** who merges
+- **Branches:** the naming rule, or none
+- **Authority:** whether interactive sessions commit and push unprompted, or only when asked
+- **Tickets:** required, suggest or none, for interactive sessions
+- **Commits:** the message format
+- **Daemon:** a link to the platform's description of the daemon workflow, or none. State nothing else about daemons
 
-Ask the user for these. Omit the section when there is nothing repo-specific. A repo rule that conflicts with a global default overrides it, so state it plainly.
+Put values that apply to interactive sessions only in `CLAUDE.interactive.md` when the repo has one, and link to it from the field. The `git workflow` row is `ok` when the heading and all seven labels are present, `misconfigured` when a label is missing, and `absent` when there is no heading. The script does not judge the values. `repo-context-audit` checks them against the repo.
 
 ## Standards
 

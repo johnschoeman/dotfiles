@@ -47,8 +47,25 @@ After code changes, run: `[test]` then `[lint]`
 
 ## Git Workflow
 
-<!-- Only repo-specific rules: branching model, PR and merge style, ticket conventions. Delete this section if there are none. Global git defaults live in ~/.claude/CLAUDE.md. -->
-[Branching and PR rules]
+<!-- Keep every label. Fill each value. Global git safety rules live in ~/.claude/CLAUDE.md. -->
+- **Integration:** [PR against the default branch with CI | direct to the default branch]
+- **Merges:** [who merges]
+- **Branches:** [naming rule, or "none"]
+- **Authority:** [interactive sessions commit and push unprompted | only when asked]
+- **Tickets:** [required | suggest | none]
+- **Commits:** [message format]
+- **Daemon:** [link to the platform's daemon workflow | none]
+
+```mermaid
+flowchart LR
+  subgraph Interactive
+    i1[branch] --> i2[commit] --> i3[push] --> i4[PR or merge]
+  end
+  subgraph Daemon
+    d1[ticket] --> d2[branch] --> d3[commit] --> d4[PR] --> d5[owner merges]
+  end
+```
+<!-- Edit the diagram steps to match this repo. -->
 
 <!-- Start minimal, grow organically. Add rules only when Claude makes a specific mistake. -->
 <!-- Review quarterly — remove stale rules, offload detail to .claude/references/. -->

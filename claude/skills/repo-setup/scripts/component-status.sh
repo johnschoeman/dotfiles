@@ -6,8 +6,8 @@
 # Output: one component per line, four tab-separated fields:
 #   Component<TAB>name<TAB>status<TAB>detail
 # status is ok, absent, misconfigured, differs or n/a. Rows come in board order:
-# CLAUDE.md, .claude/, .gitignore, docs layout, standards, commit-message
-# skill, agent skills, OpenSpec. After the rows it prints the Signal lines of detect-signals.sh unchanged. Exit 0 whenever the
+# CLAUDE.md, .claude/, .gitignore, docs layout, standards, git workflow,
+# commit-message skill, agent skills, OpenSpec. After the rows it prints the Signal lines of detect-signals.sh unchanged. Exit 0 whenever the
 # script ran.
 #
 # Notes: reads files only and makes no network calls. Content quality of CLAUDE.md belongs to repo-context-audit, so CLAUDE.md is
@@ -107,6 +107,24 @@ standards_row() {
   fi
 }
 
+# The git workflow is a CLAUDE.md section with seven labelled fields. absent: no
+# section. misconfigured: a label is missing. Field values are not judged here.
+git_workflow_row() {
+  local label missing=()
+  if ! grep -q '^## Git Workflow' CLAUDE.md 2>/dev/null; then
+    row "git workflow" absent "no ## Git Workflow section in CLAUDE.md"
+    return
+  fi
+  for label in Integration Merges Branches Authority Tickets Commits Daemon; do
+    grep -q "^- \*\*${label}:\*\*" CLAUDE.md || missing+=("$label")
+  done
+  if (( ${#missing[@]} > 0 )); then
+    row "git workflow" misconfigured "missing fields: ${missing[*]}"
+  else
+    row "git workflow" ok "all seven fields present"
+  fi
+}
+
 # The repo owns its copy of the skill. Present means ok, with a note when a
 # tracker is configured but its doc names no ticket ID convention.
 commit_message_row() {
@@ -152,6 +170,7 @@ claude_dir_row
 gitignore_row
 docs_row
 standards_row
+git_workflow_row
 commit_message_row
 agent_skills_row
 openspec_row
